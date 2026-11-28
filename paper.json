@@ -31,6 +31,7 @@
     "concept_doi": "10.5281/zenodo.24369109",
     "current_version": 2,
     "doi": "10.5281/zenodo.24369110",
+    "kind": "note",
     "lean_source": {
       "revision": "6974dba01daa1a25cc74b87a86c191e95fe2c681",
       "url": "https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean"
@@ -55,10 +56,12 @@
     "title": "Bounded-error asymptotics for Bernáth's conjecture: OEIS A400645, revision 21, COMMENTS, and its rounded-norm siblings",
     "versions": [
       {
+        "changelog": null,
         "previous_version": null,
         "published_on": "2026-11-19T12:54:34.235716266Z",
         "revision": "2",
-        "version": 2
+        "version": 2,
+        "version_label": null
       }
     ],
     "work": "bernath-a400645-consecutive-ratio"
