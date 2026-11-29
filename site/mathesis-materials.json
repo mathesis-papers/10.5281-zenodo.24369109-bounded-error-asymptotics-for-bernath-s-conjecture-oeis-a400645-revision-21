@@ -1,14 +1,14 @@
 {
-  "schema": "mathesis.materials.v1",
-  "work": "bernath-a400645-consecutive-ratio",
-  "version": 2,
-  "repository_url": "https://github.com/mathesis-papers/bernath-a400645-consecutive-ratio",
-  "site_url": "https://papers.trureturing.org/bernath-a400645-consecutive-ratio/",
   "doi": "10.5281/zenodo.24369110",
   "reading": {
     "en": "https://papers.trureturing.org/bernath-a400645-consecutive-ratio/en/",
     "zh": "https://papers.trureturing.org/bernath-a400645-consecutive-ratio/zh/"
   },
+  "repository_url": "https://github.com/mathesis-papers/bernath-a400645-consecutive-ratio",
+  "schema": "mathesis.materials.v1",
+  "site_url": "https://papers.trureturing.org/bernath-a400645-consecutive-ratio/",
   "slides": [],
-  "visualizations": []
+  "version": 2,
+  "visualizations": [],
+  "work": "bernath-a400645-consecutive-ratio"
 }
