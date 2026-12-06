@@ -1,0 +1,260 @@
+{
+  "status": "pass",
+  "integer_root_comparisons": 32920,
+  "integer_root_powers": [
+    1,
+    8
+  ],
+  "projection_identity_cases": 124,
+  "projection_memory_ranges": {
+    "A": [
+      2,
+      64
+    ],
+    "B": [
+      4,
+      64
+    ]
+  },
+  "escape_classification_cases": 15516,
+  "escape_classification_domain": {
+    "A_memory": [
+      2,
+      6
+    ],
+    "B_memory": [
+      4,
+      6
+    ],
+    "power": [
+      1,
+      6
+    ],
+    "seed_entries": [
+      0,
+      4
+    ],
+    "seeds": "all nondecreasing tuples",
+    "rounding": [
+      "floor",
+      "nearest",
+      "ceiling"
+    ]
+  },
+  "escape_classification_outcomes": {
+    "constant": 1200,
+    "escape": 14316
+  },
+  "oeis_prefixes": {
+    "A063827": {
+      "prefix": [
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        13,
+        16,
+        21,
+        26,
+        33,
+        42
+      ],
+      "terms": 512,
+      "decimal_sequence_sha256": "21269bdca20b55630946a60fc7352568f5ca9034c740da110405659a922aa761"
+    },
+    "A400644": {
+      "prefix": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        12,
+        17,
+        23
+      ],
+      "terms": 512,
+      "decimal_sequence_sha256": "a8bc40f569f5e23e4570d2857ca238f7594d98f17f5268be1d63c1b0b3b02856"
+    },
+    "A400645": {
+      "prefix": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        12,
+        16
+      ],
+      "terms": 512,
+      "decimal_sequence_sha256": "2c6d2de8f301118843bc1230633c2d59db3535f4f450ac1497a5d0d2b26ea997"
+    }
+  },
+  "rms_prefixes": {
+    "A114833": {
+      "prefix": [
+        0,
+        1,
+        2,
+        4,
+        8,
+        15,
+        28,
+        51,
+        93,
+        168,
+        304,
+        550,
+        995,
+        1799,
+        3253
+      ],
+      "terms": 512,
+      "decimal_sequence_sha256": "2a290dcb63a28e5d3d74f7e579e6845c7a594acd65b4902a7d3e177437b1b573"
+    },
+    "A114834": {
+      "prefix": [
+        1,
+        2,
+        3,
+        5,
+        9,
+        16,
+        28,
+        50,
+        90,
+        162,
+        293,
+        529,
+        956,
+        1728,
+        3124
+      ],
+      "terms": 512,
+      "decimal_sequence_sha256": "3e2fb8d175f76fb3e4bc21463d1df6bb70ce95383ac116f8d71c8f08e07d5d6c"
+    }
+  },
+  "critical_memory_three_cases": 1008,
+  "critical_memory_three_domain": {
+    "seed_entries": [
+      0,
+      5
+    ],
+    "seeds": "all nondecreasing triples",
+    "power": [
+      1,
+      6
+    ],
+    "rounding": [
+      "floor",
+      "nearest",
+      "ceiling"
+    ],
+    "terms": 128
+  },
+  "square_root_rate_intervals": {
+    "A063827": {
+      "lower": {
+        "numerator_base_10000": [
+          393,
+          6710,
+          1372,
+          2805,
+          5454,
+          7768,
+          6529
+        ],
+        "denominator_power_of_two": 88
+      },
+      "upper": {
+        "numerator_base_10000": [
+          1574,
+          6840,
+          5489,
+          1222,
+          1819,
+          1074,
+          6117
+        ],
+        "denominator_power_of_two": 90
+      },
+      "width_power_of_two": -90
+    },
+    "A400644": {
+      "lower": {
+        "numerator_base_10000": [
+          1678,
+          8980,
+          7634,
+          369,
+          281,
+          6345,
+          5429
+        ],
+        "denominator_power_of_two": 90
+      },
+      "upper": {
+        "numerator_base_10000": [
+          839,
+          4490,
+          3817,
+          184,
+          5140,
+          8172,
+          7715
+        ],
+        "denominator_power_of_two": 89
+      },
+      "width_power_of_two": -90
+    },
+    "A400645": {
+      "lower": {
+        "numerator_base_10000": [
+          812,
+          2631,
+          5829,
+          4841,
+          3253,
+          9232,
+          7757
+        ],
+        "denominator_power_of_two": 89
+      },
+      "upper": {
+        "numerator_base_10000": [
+          1624,
+          5263,
+          1658,
+          9682,
+          6507,
+          8465,
+          5515
+        ],
+        "denominator_power_of_two": 90
+      },
+      "width_power_of_two": -90
+    }
+  },
+  "low_memory_example": "The signed memory-three power-one orbit from (1,2,3) equals n+1 through index 82.",
+  "scope": "Exact finite arithmetic checks; infinite asymptotic statements are established by the written proofs in the note."
+}

@@ -1,0 +1,46 @@
+{
+  "README.md": {
+    "bytes": 4766,
+    "sha256": "4f29e5c3d9fceb2d603885afa7a9269f97a5e6142441595a65d2ffcae9b8b384"
+  },
+  "checks.json": {
+    "bytes": 1486,
+    "sha256": "11200162d29f483590ea4e9a7d2cd3426f2a6905ff6cfd92fe4963b51d66ef8f"
+  },
+  "metadata.json": {
+    "bytes": 1646,
+    "sha256": "98be1b70a76fc624d107e18d7716089a686cb54132ce439cabcda21cb66f53ad"
+  },
+  "note.tex": {
+    "bytes": 60204,
+    "sha256": "842ec3db60aa47ed4b7d325dabdc9b73e5ba7d86dcfd8e1f3a3569aef7431397"
+  },
+  "parity-checks.json": {
+    "bytes": 831,
+    "sha256": "2bd2128a4f9c55065130ac27de4fea98fa7b02cc098c9cb156b4fcaaa61e9f64"
+  },
+  "parity.cpp": {
+    "bytes": 2274,
+    "sha256": "74ff6af4f00efc0a80a6b62cbd254abd7599474963be52fa1e7598f1fad2c736"
+  },
+  "power-checks.json": {
+    "bytes": 4529,
+    "sha256": "1132a9f6f9611a4f0fe1d7b3c1cb4e106614f5d9c3957768ac45cac2178a720e"
+  },
+  "rounding-checks.json": {
+    "bytes": 2532,
+    "sha256": "f5851af829605e1c638362e97a84673f6637d0f15274ccdb43b3665c086df89b"
+  },
+  "verify.py": {
+    "bytes": 9844,
+    "sha256": "96f0162f3d63b4db4bd235f840f75765a3adf1b821b3bdd3c40513eafd7826af"
+  },
+  "verify_power.py": {
+    "bytes": 11355,
+    "sha256": "957ad33ca98e3b3299a7c834596b85e54460636f1eb498259274a6c133d5f8fa"
+  },
+  "verify_rounding.py": {
+    "bytes": 5043,
+    "sha256": "100307fa5b0474239521942efb18de38179d08d331544e9c7c93a381452f72a7"
+  }
+}

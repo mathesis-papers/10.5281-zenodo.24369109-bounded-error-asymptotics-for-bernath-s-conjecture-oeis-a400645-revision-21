@@ -1,15 +1,25 @@
 {
   "id": "bernath-a400645-consecutive-ratio",
-  "revision": 2,
-  "problem_ids": ["bernath-a400645", "oeis-a400644-rounded-three-term-norm"],
-  "topic": "Bernáth's consecutive-ratio conjecture in OEIS A400645, revision 21, COMMENTS",
-  "title": "Bounded-error asymptotics for Bernáth's conjecture: OEIS A400645, revision 21, COMMENTS, and its rounded-norm siblings",
-  "creators": [
-    {"name": "Ma, Haobo", "affiliation": "ChronoAI Pte Ltd, Singapore"},
-    {"name": "Zhang, Wenlin", "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"}
+  "revision": 7,
+  "problem_ids": [
+    "bernath-a400645",
+    "oeis-a400644-rounded-three-term-norm",
+    "oeis-a104863-floor-sqrt-recurrence-refutation"
   ],
-  "abstract": "For Bernáth's consecutive-ratio conjecture in OEIS A400645, revision 21, COMMENTS, we prove the stronger bounded-error asymptotic a_n=c lambda^n+O(1) with c>0, where lambda is the largest real root of x^8-x^6-x^4-x^2+1, namely 1.3122819079.... The squared terms satisfy a linear recurrence with a controlled rounding error. A finite seed bounds its entire normalized error tail and ensures a positive leading coefficient; a three-coordinate contraction then gives an exponential asymptotic. The same error analysis proves the ratio assertions for A063827 and A400644, and extends them to nondecreasing initial data. We also prove the increasing-sequence conjecture in A289916 and recover its limiting ratio, identified in A289917.",
-  "summary": "The signed rounded recurrence A400645 has bounded absolute error from a positive exponential; its consecutive ratios converge exponentially. The note also proves the two- and three-term positive-norm ratio assertions for general nondecreasing initial data, A289916 strict increase and its ratio limit, and the recorded A116732 reversal and A289917 algebraic identities. Written proofs, exact finite checks and the scopes of two pinned Lean declarations are identified separately.",
+  "topic": "Rounding variants of Bernáth's OEIS A400645 and A400644 recurrences",
+  "title": "Bernáth's rounded recurrences: exponential rates for power norms",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "For integer powers k ≥ 1, every divergent rounded orbit from nondecreasing nonnegative integer data in the positive power-norm family (memory m ≥ 2) or the oldest-term-subtracted family (memory m ≥ 4) has x_n = C R^(n/k) + O(1), C > 0. We prove escape criteria, treat signed memory three, and give the exact square-root classification and companion results.",
+  "summary": "Written proofs treat arbitrary-power bounded-error asymptotics, escape, signed memory three, the A114833 and A114834 ratio, square-root classifications, Roldán's area limit, quadratic-form limits and algebraic companions. An exact counterexample refutes the A104863 +1 assertion at index 17. Separate finite checks cover the integer arithmetic and parity counts. Pinned Lean declarations cover the original A400645 and A400644 nearest-integer ratio statements.",
   "license": "cc-by-4.0",
   "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean"
 }

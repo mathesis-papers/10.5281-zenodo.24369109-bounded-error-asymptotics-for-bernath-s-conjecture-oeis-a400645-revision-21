@@ -1,0 +1,146 @@
+{
+  "A104863_exact_plus_one_counterexample": {
+    "actual": 935,
+    "conjectured": 937,
+    "index": 17
+  },
+  "equilibria_through_100": {
+    "norm-2": {
+      "ceiling": [
+        0
+      ],
+      "floor": [
+        0,
+        1,
+        2
+      ],
+      "nearest": [
+        0,
+        1
+      ]
+    },
+    "norm-3": {
+      "ceiling": [
+        0
+      ],
+      "floor": [
+        0,
+        1
+      ],
+      "nearest": [
+        0
+      ]
+    },
+    "signed": {
+      "ceiling": [
+        0
+      ],
+      "floor": [
+        0,
+        1,
+        2
+      ],
+      "nearest": [
+        0,
+        1
+      ]
+    }
+  },
+  "floor_seed_orbits": {
+    "A063827": {
+      "constant_after_seed": 2
+    },
+    "A400644": {
+      "constant_after_seed": 1
+    },
+    "A400645": {
+      "constant_after_seed": 1
+    }
+  },
+  "initial_data_classifications_checked": 609,
+  "older_source_examples": {
+    "A104803": {
+      "source_terms_matched": 17
+    },
+    "A104805": {
+      "source_terms_matched": 17
+    },
+    "A104863": {
+      "source_terms_matched": 17
+    }
+  },
+  "python_parity": {
+    "A063827": {
+      "equal_parity_pairs": {
+        "1": 1016,
+        "10": 1026,
+        "11": 1032,
+        "12": 1434,
+        "13": 1010,
+        "14": 1027,
+        "15": 946,
+        "16": 1018,
+        "2": 1048,
+        "3": 931,
+        "4": 1052,
+        "5": 1026,
+        "6": 1564,
+        "7": 1022,
+        "8": 1048,
+        "9": 935
+      },
+      "last_term_bits": 712,
+      "odd_terms": 990,
+      "terms": 2048
+    },
+    "A400644": {
+      "equal_parity_pairs": {
+        "1": 1023,
+        "10": 1091,
+        "11": 1039,
+        "12": 991,
+        "13": 1080,
+        "14": 1116,
+        "15": 1015,
+        "16": 1301,
+        "2": 1134,
+        "3": 1053,
+        "4": 959,
+        "5": 1063,
+        "6": 1126,
+        "7": 1041,
+        "8": 1537,
+        "9": 1015
+      },
+      "last_term_bits": 899,
+      "odd_terms": 906,
+      "terms": 2048
+    },
+    "A400645": {
+      "equal_parity_pairs": {
+        "1": 1038,
+        "10": 1166,
+        "11": 1009,
+        "12": 1024,
+        "13": 1013,
+        "14": 1045,
+        "15": 1005,
+        "16": 1027,
+        "2": 990,
+        "3": 1008,
+        "4": 1019,
+        "5": 1005,
+        "6": 1047,
+        "7": 1029,
+        "8": 1032,
+        "9": 1045
+      },
+      "last_term_bits": 802,
+      "odd_terms": 1074,
+      "terms": 2048
+    }
+  },
+  "signed_common_tail_margin": "583/17",
+  "signed_common_tail_seed": 583,
+  "status": "ALL_CHECKS_OK"
+}
