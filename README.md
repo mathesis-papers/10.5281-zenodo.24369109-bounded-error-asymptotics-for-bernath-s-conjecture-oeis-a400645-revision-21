@@ -5,13 +5,15 @@
 For integer powers k ≥ 1, every divergent rounded orbit from nondecreasing nonnegative integer data in the positive power-norm family (memory m ≥ 2) or the oldest-term-subtracted family (memory m ≥ 4) has x_n = C R^(n/k) + O(1), C > 0. We prove escape criteria, treat signed memory three, and give the exact square-root classification and companion results.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.24973639](https://doi.org/10.5281/zenodo.24973639)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24369109](https://doi.org/10.5281/zenodo.24369109)
 - License: CC-BY-4.0
 - Version: 7
 - Mathesis record: [bernath-a400645-consecutive-ratio](https://mathesis-omega-research.apps.chrono-ai.fun/papers/bernath-a400645-consecutive-ratio?version=7)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Bernáth's rounded recurrences: exponential rates for power norms. Mathesis, version 7. https://mathesis-omega-research.apps.chrono-ai.fun/papers/bernath-a400645-consecutive-ratio?version=7
+Haobo Ma, Wenlin Zhang (2026). Bernáth's rounded recurrences: exponential rates for power norms. Mathesis, version 7. https://doi.org/10.5281/zenodo.24973639
 
 ## Statement progress
 
