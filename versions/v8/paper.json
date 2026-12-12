@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 104584,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "0890b976bf8f055a240f11ea237c5aae042b695b30b1df7de3be1a1f7c5067f6",
+      "sha256": "0890b976bf8f055a240f11ea237c5aae042b695b30b1df7de3be1a1f7c5067f6"
+    },
+    "source": {
+      "bytes": 18381,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "6d6c40993f866133b8724fc4c82dbbfc77afc186308e857888b0a809dbe7dcc0",
+      "sha256": "6d6c40993f866133b8724fc4c82dbbfc77afc186308e857888b0a809dbe7dcc0"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "For every positive integer power k, we prove that floor, ceiling and nearest-integer rounding preserve the exponential rate of every divergent orbit of two families of power-norm recurrences, starting from nondecreasing nonnegative integer data. The positive family has memory m ≥ 2, and the family with its oldest summand subtracted has memory m ≥ 4. In either case x_n = C R^(n/k) + O(1) with C > 0, where R is the dominant root of the corresponding linear recurrence for the powers. We give a complete height criterion for bounded positive-family orbits and a finite decision procedure for bounded signed-family orbits. The proof isolates a sublinear error after taking powers and proves positivity of the dominant coefficient by an infinite-product estimate. Small memories explain why the restrictions cannot be omitted.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 8,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "6974dba01daa1a25cc74b87a86c191e95fe2c681",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 104584,
+      "sha256": "0890b976bf8f055a240f11ea237c5aae042b695b30b1df7de3be1a1f7c5067f6",
+      "url": "/api/v1/collected-papers/bernath-a400645-consecutive-ratio/files/pdf?version=8"
+    },
+    "previous_version": "7",
+    "publication": "public",
+    "published_on": "2026-12-12T14:38:33.439806949Z",
+    "record": "bernath-a400645-consecutive-ratio",
+    "repository_name": "10.5281-zenodo.24369109-bounded-error-asymptotics-for-bernath-s-conjecture-oeis-a400645-revision-21",
+    "source": {
+      "bytes": 18381,
+      "sha256": "6d6c40993f866133b8724fc4c82dbbfc77afc186308e857888b0a809dbe7dcc0",
+      "url": "/api/v1/collected-papers/bernath-a400645-consecutive-ratio/files/source?version=8"
+    },
+    "title": "Rounding preserves the exponential rate of divergent power-norm recurrences",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": "7",
+        "published_on": "2026-12-12T14:38:33.439806949Z",
+        "revision": "8",
+        "version": 8,
+        "version_label": null
+      }
+    ],
+    "work": "bernath-a400645-consecutive-ratio"
+  }
+}

@@ -1,177 +1,257 @@
+import argparse
+import hashlib
 import json
-from decimal import Decimal, localcontext
 from fractions import Fraction
-from math import isqrt
+from itertools import combinations_with_replacement
+from pathlib import Path
 
 
-def require(condition, label):
-    if not condition:
-        raise AssertionError(label)
+def root_binary(value, power):
+    if power == 1:
+        return value
+    lower = 0
+    upper = 1 << ((value.bit_length() + power - 1) // power)
+    while upper - lower > 1:
+        middle = (lower + upper) // 2
+        if middle ** power <= value:
+            lower = middle
+        else:
+            upper = middle
+    return lower
 
 
-def polynomial(value):
-    return value**4 - value**3 - value**2 - value + 1
+def root_newton(value, power):
+    if value == 0 or power == 1:
+        return value
+    estimate = 1 << ((value.bit_length() + power - 1) // power)
+    while True:
+        updated = ((power - 1) * estimate + value // estimate ** (power - 1)) // power
+        if updated >= estimate:
+            break
+        estimate = updated
+    while estimate ** power > value:
+        estimate -= 1
+    while (estimate + 1) ** power <= value:
+        estimate += 1
+    return estimate
 
 
-def sequence(length):
-    terms = [0, 0, 0, 1]
-    for index in range(4, length):
-        radicand = sum(value**2 for value in terms[-3:]) - terms[-4] ** 2
-        require(radicand >= 0, f"nonnegative radicand at index {index + 1}")
-        floor_root = isqrt(radicand)
-        rounded = floor_root + (radicand > floor_root**2 + floor_root)
-        require(
-            (2 * rounded - 1) ** 2 < 4 * radicand < (2 * rounded + 1) ** 2,
-            f"strict nearest-integer interval at index {index + 1}",
-        )
-        require(rounded >= terms[-1], f"monotonicity at index {index + 1}")
-        require(rounded <= sum(terms[-2:]), f"Fibonacci bound at index {index + 1}")
-        require(
-            abs(rounded**2 - radicand) <= 2 * terms[-1],
-            f"square-error bound at index {index + 1}",
-        )
-        terms.append(rounded)
-    return terms
-
-
-def norm_sequence(initial, length):
-    terms = list(initial)
-    width = len(initial)
-    while len(terms) < length:
-        radicand = sum(value**2 for value in terms[-width:])
-        floor_root = isqrt(radicand)
-        rounded = floor_root + (radicand > floor_root**2 + floor_root)
-        require(rounded >= terms[-1], "positive-norm monotonicity")
-        require(abs(rounded**2 - radicand) <= 2 * terms[-1], "positive-norm square error")
-        require((2 * rounded - 1)**2 < 4 * radicand < (2 * rounded + 1)**2, "positive-norm rounding interval")
-        terms.append(rounded)
-    return terms
-
-
-def multiply(left, right):
-    result = [0] * (len(left) + len(right) - 1)
-    for left_index, left_value in enumerate(left):
-        for right_index, right_value in enumerate(right):
-            result[left_index + right_index] += left_value * right_value
+def rounded_root(value, power, rule):
+    assert value >= 0 and power >= 1
+    result = root_newton(value, power)
+    if rule == 'ceiling':
+        return result + (result ** power < value)
+    if rule == 'nearest':
+        left = 2 ** power * value
+        right = (2 * result + 1) ** power
+        assert left != right
+        return result + (left > right)
+    assert rule == 'floor'
     return result
 
 
-def sibling_checks():
-    two = norm_sequence([1, 2], 512)
-    three = norm_sequence([0, 0, 1], 512)
-    expected_two = [1,2,2,3,4,5,6,8,10,13,16,21,26,33,42,53,68,86,110,140,178,226,288,366,466,593,754,959,1220,1552,1974,2511,3194,4063,5168,6574,8362,10637,13530,17211,21892,27847,35422,45057,57314,72904,92736,117962,150050]
-    expected_three = [0,0,1,1,1,2,2,3,4,5,7,9,12,17,23,31,42,57,77,105,142,193,262,355,482,653,886,1202,1630,2211,2998,4066,5514,7478,10142,13754,18654,25298,34309,46530,63104,85582,116067,157410,213480,289522,392651,532514,722197]
-    require(two[:len(expected_two)] == expected_two, "A063827 displayed source terms")
-    require(three[:len(expected_three)] == expected_three, "A400644 displayed source terms")
-    seed_data = []
-    for width, terms, index, expected, lower, growth in [(2, two, 11, 21, Fraction(8,5), Fraction(3,2)), (3, three, 17, 57, Fraction(9,5), Fraction(7,4))]:
-        seed = terms[index]
-        require(seed == expected, "positive-norm seed")
-        require(lower**width - sum(lower**power for power in range(width)) < 0, "positive-root lower bound")
-        require((growth - Fraction(1,2*seed))**2 > width, "eventual positive-norm growth bound")
-        margin = seed**2 - 2 * seed / (lower - growth)
-        require(margin > 0, "positive-norm entire-tail margin")
-        for offset, value in enumerate(terms[index:]):
-            require(value <= seed * growth**offset, "positive-norm finite growth")
-        seed_data.append({"width":width,"zero_based_index":index,"value":seed,"margin_lower_bound":str(margin)})
-    quartic = [1, -1, -1, -1, 1]
-    require(multiply([1,0,0,1], quartic) == [1,-1,-1,0,0,-1,-1,1], "H denominator identity")
-    require(multiply([1,-1,1], quartic) == [1,-2,1,-1,1,-2,1], "rounded-linear generating function identity")
-    require(multiply([-2,0,-2], quartic) == [-2,2,0,4,0,2,-2], "Hohn sum identity")
-    auxiliary = []
-    def at(index):
-        return auxiliary[index] if index >= 0 else 0
-    for index in range(512):
-        auxiliary.append(1 if index == 0 else at(index-1)+at(index-2)+at(index-5)+at(index-6)-at(index-7))
-        require(auxiliary[-1] >= (auxiliary[-2] if index else 0), "auxiliary monotonicity")
-    increasing = [sum(coefficient * at(index-shift) for shift, coefficient in [(0,1),(1,2),(2,1),(7,1),(8,2),(9,1)]) for index in range(512)]
-    coefficients = [(-1)**index * ((9*(index+1))//7 + (2*((9*(index+1)) % 7) > 7)) for index in range(512)]
-    for index in range(512):
-        require(sum(coefficients[shift] * increasing[index-shift] for shift in range(index+1)) == (1 if index == 0 else 0), "A289916 NAME inverse series")
-        if index:
-            require(increasing[index] > increasing[index-1], "A289916 strict increase")
-    expected_increasing = [1,3,5,8,13,22,39,69,120,206,353,607,1046,1803,3106,5348,9208,15856,27306,47025,80982,139457,240155,413566,712196,1226463,2112073,3637166,6263503,10786276,18574872,31987488,55085136,94861220,163358969,281317834,484452887]
-    require(increasing[:len(expected_increasing)] == expected_increasing, "A289916 displayed source terms")
-    companion = {0:0,1:0,2:0,3:1}
-    for index in range(4,515):
-        companion[index] = companion[index-1]+companion[index-2]+companion[index-3]-companion[index-4]
-    for index in range(-1,-513,-1):
-        companion[index] = companion[index+3]+companion[index+2]+companion[index+1]-companion[index+4]
-    for index in range(-512,513):
-        require(companion[index] == -companion[2-index], "Somos integer-index reversal")
-    return {"A063827":{"terms_checked":512,"source_terms_matched":len(expected_two)},"A400644":{"terms_checked":512,"source_terms_matched":len(expected_three)},"A289916":{"terms_checked":512,"source_terms_matched":len(expected_increasing),"strictly_increasing":True},"positive_norm_seeds":seed_data,"A116732_reversal_range":[-512,512],"algebraic_identities":"exact coefficient equalities"}
+def append_term(window, family, power, rule):
+    radicand = sum(value ** power for value in window)
+    if family == 'B':
+        radicand -= 2 * window[0] ** power
+    result = rounded_root(radicand, power, rule)
+    assert result >= window[-1]
+    return window[1:] + [result]
+
+
+def orbit(seed, family, power, rule, length):
+    values = list(seed)
+    memory = len(seed)
+    while len(values) < length:
+        values.append(append_term(values[-memory:], family, power, rule)[-1])
+    return values
+
+
+def cutoff(multiplier, power, rule):
+    height = 0
+    while rounded_root(multiplier * (height + 1) ** power, power, rule) == height + 1:
+        height += 1
+    return height
+
+
+def classify(seed, family, power, rule):
+    memory = len(seed)
+    multiplier = memory if family == 'A' else memory - 2
+    threshold = cutoff(multiplier, power, rule)
+    window = list(seed)
+    maximum = window[-1]
+    if maximum > threshold:
+        return 'escape', 0, threshold
+    limit = memory * (threshold - maximum + 1)
+    for steps in range(1, limit + 1):
+        window = append_term(window, family, power, rule)
+        if window[-1] > threshold:
+            return 'escape', steps, threshold
+        if len(set(window)) == 1 and rounded_root(multiplier * window[-1] ** power, power, rule) == window[-1]:
+            return 'constant', steps, threshold
+    raise AssertionError(('decision bound', seed, family, power, rule))
+
+
+def polynomial(value, memory, family):
+    coefficients = [1] * memory
+    if family == 'B':
+        coefficients[0] = -1
+    return value ** memory - sum(coefficients[index] * value ** index for index in range(memory))
+
+
+def rate_interval(memory, family, power, bits=90):
+    lower, upper = Fraction(1), Fraction(2)
+    for unused in range(bits):
+        middle = (lower + upper) / 2
+        if polynomial(middle ** power, memory, family) < 0:
+            lower = middle
+        else:
+            upper = middle
+    assert polynomial(lower ** power, memory, family) < 0
+    assert polynomial(upper ** power, memory, family) > 0
+    def encode(value):
+        digits = []
+        numerator = value.numerator
+        while numerator:
+            numerator, remainder = divmod(numerator, 10000)
+            digits.append(remainder)
+        assert value.denominator & (value.denominator - 1) == 0
+        return {'numerator_base_10000': list(reversed(digits)), 'denominator_power_of_two': value.denominator.bit_length() - 1}
+    return {'lower': encode(lower), 'upper': encode(upper), 'width_power_of_two': -bits}
 
 
 def main():
-    terms = sequence(512)
-    expected = [
-        0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, 12, 16, 21, 28,
-        37, 48, 63, 83, 109, 143, 188, 247, 324, 425, 558, 732,
-        961, 1261, 1655, 2172, 2850, 3740, 4908, 6441, 8452,
-        11092, 14556, 19101, 25066, 32894, 43166, 56646, 74336,
-        97549, 128012, 167988, 220447, 289289,
-    ]
-    require(terms[: len(expected)] == expected, "all 51 displayed OEIS terms")
-    seed = terms[25]
-    require(seed == 324, "a(26) = 324")
-    lower = Fraction(17, 10)
-    upper = Fraction(7, 4)
-    growth = Fraction(5, 3)
-    require(polynomial(lower) < 0 < polynomial(upper), "quartic endpoint signs")
-    require(lower - growth == Fraction(1, 30), "geometric tail denominator")
-    require(growth**2 > growth + 1, "growth induction coefficient")
-    require(upper - 1 < upper / 2, "A < 1/2")
-    require(0 < lower**2 - lower - 1, "B > 0")
-    require(1 - 1 / upper - 1 / upper**2 < Fraction(1, 5), "B < 1/5")
-    require(1 / lower**4 < Fraction(1, 8), "C < 1/8")
-    require(Fraction(1, 2) + Fraction(2, 5) == Fraction(9, 10), "contraction coordinate 1")
-    require(Fraction(1, 5) + Fraction(3, 20) <= Fraction(9, 10) * Fraction(2, 5), "contraction coordinate 2")
-    require(Fraction(1, 8) <= Fraction(9, 10) * Fraction(3, 20), "contraction coordinate 3")
-    positivity_margin = Fraction(7, 17) * seed**2 - 120 * seed
-    require(positivity_margin == Fraction(73872, 17) > 0, "positive infinite-tail margin")
-    require(Fraction(7,17) * 292**2 - 120 * 292 == Fraction(1168,17) > 0, "large-data signed entire-tail margin")
-    for index in range(25, len(terms)):
-        require(terms[index] <= 2 * seed * growth ** (index - 25), "finite growth bound")
-    root_lower = Fraction(1722083805739, 10**12)
-    root_upper = Fraction(1722083805740, 10**12)
-    require(polynomial(root_lower) < 0 < polynomial(root_upper), "refined quartic interval signs")
-    require(lower < root_lower < root_upper < upper, "refined quartic interval location")
-    sample = [Fraction(7, 5), Fraction(2), Fraction(13, 7)]
-    for parameter in sample:
-        values = [3, 7, 11, 19, 31]
-        error = values[4] - values[3] - values[2] - values[1] + values[0]
-        def projection(offset):
-            return (
-                values[offset + 3] + (parameter - 1) * values[offset + 2]
-                + (parameter**2 - parameter - 1) * values[offset + 1]
-                - values[offset] / parameter
-            )
-        require(
-            projection(1) - parameter * projection(0) - error
-            == -values[1] * polynomial(parameter) / parameter,
-            "projection polynomial identity control",
-        )
-    require(isqrt(2) == 1 and 2 <= 1**2 + 1, "constant-one stationary control")
-    with localcontext() as context:
-        context.prec = 65
-        radical = (1 + Decimal(13).sqrt() + (2 * Decimal(13).sqrt() - 2).sqrt()) / 4
-        limiting_ratio = radical.sqrt()
-        observed_ratio = Decimal(terms[-1]) / Decimal(terms[-2])
-        result = {
-            "status": "ALL_CHECKS_OK",
-            "terms_checked": len(terms),
-            "oeis_terms_matched": len(expected),
-            "seed": {"index": 26, "value": seed},
-            "positivity_margin_lower_bound": str(positivity_margin),
-            "signed_large_data_threshold": {"last_initial_term":292,"margin_lower_bound":"1168/17"},
-            "squared_limit_interval": [str(root_lower), str(root_upper)],
-            "limiting_ratio_decimal": str(limiting_ratio),
-            "observed_ratio_a512_over_a511": str(observed_ratio),
-            "siblings": sibling_checks(),
-            "coverage": "Exact finite rounding, growth, projection, source-term and algebraic checks; infinite asymptotics, general initial data and monotonicity are proved in note.tex.",
-        }
-    print(json.dumps(result, indent=2))
+    root_cases = 0
+    for power in range(1, 9):
+        values = list(range(4097))
+        for base in [1, 2, 3, 10, 137, 10 ** 20 + 17]:
+            values.extend([base ** power - 1, base ** power, base ** power + 1])
+        for value in values:
+            computed = root_newton(value, power)
+            assert computed == root_binary(value, power)
+            assert computed ** power <= value < (computed + 1) ** power
+            for rule in ['floor', 'nearest', 'ceiling']:
+                rounded_root(value, power, rule)
+            root_cases += 1
+
+    projection_cases = 0
+    for family, minimum in [('A', 2), ('B', 4)]:
+        for memory in range(minimum, 65):
+            coefficients = [1] * memory
+            if family == 'B':
+                coefficients[0] = -1
+            weights_numerators = []
+            for index in range(memory):
+                numerator = coefficients[:index + 1]
+                weights_numerators.append(numerator)
+                if index:
+                    assert numerator == weights_numerators[index - 1] + [coefficients[index]]
+            polynomial_coefficients = [-value for value in coefficients] + [1]
+            numerator_sum = [(memory - index) * coefficients[index] for index in range(memory)] + [0]
+            derivative_times_variable = [0] + [index * polynomial_coefficients[index] for index in range(1, memory + 1)]
+            assert [numerator_sum[index] - derivative_times_variable[index] for index in range(memory + 1)] == [-memory * value for value in polynomial_coefficients]
+            assert [*weights_numerators[-1], -1] == [-value for value in polynomial_coefficients]
+            projection_cases += 1
+
+    classification_cases = 0
+    outcomes = {'constant': 0, 'escape': 0}
+    for family, minimum in [('A', 2), ('B', 4)]:
+        for memory in range(minimum, 7):
+            for seed in combinations_with_replacement(range(5), memory):
+                for power in range(1, 7):
+                    for rule in ['floor', 'nearest', 'ceiling']:
+                        outcome, steps, threshold = classify(seed, family, power, rule)
+                        values = orbit(seed, family, power, rule, memory + steps + 2 * memory)
+                        if family == 'A':
+                            assert (outcome == 'constant') == (seed[-1] <= threshold)
+                        if outcome == 'constant':
+                            assert len(set(values[-2 * memory:])) == 1
+                        else:
+                            assert values[memory + steps - 1] > threshold
+                        outcomes[outcome] += 1
+                        classification_cases += 1
+
+    prefixes = {
+        'A063827': ('A', [1, 2], [1, 2, 2, 3, 4, 5, 6, 8, 10, 13, 16, 21, 26, 33, 42]),
+        'A400644': ('A', [0, 0, 1], [0, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, 12, 17, 23]),
+        'A400645': ('B', [0, 0, 0, 1], [0, 0, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9, 12, 16]),
+    }
+    source_checks = {}
+    for name, (family, seed, expected) in prefixes.items():
+        values = orbit(seed, family, 2, 'nearest', 512)
+        assert values[:len(expected)] == expected, (name, values[:len(expected)])
+        source_checks[name] = {'prefix': expected, 'terms': len(values), 'decimal_sequence_sha256': hashlib.sha256(','.join(map(str, values)).encode()).hexdigest()}
+    for name, (family, seed, expected) in prefixes.items():
+        values = orbit(seed, family, 2, 'floor', 40)
+        height = 2 if name == 'A063827' else 1
+        assert values[-10:] == [height] * 10
+        assert classify(seed, family, 2, 'ceiling')[0] == 'escape'
+
+    assert orbit([2, 2, 2, 2], 'B', 2, 'floor', 40) == [2] * 40
+    assert append_term([0, 2, 2, 2], 'B', 2, 'floor')[-1] == 3
+    linear = [1, 2, 3]
+    for unused in range(80):
+        linear.append(linear[-1] + linear[-2] - linear[-3])
+    assert linear == list(range(1, len(linear) + 1))
+    assert (3 * 1 ** 2 - 10 ** 2) == -97
+    critical_cases = 0
+    for seed in combinations_with_replacement(range(6), 3):
+        for power in range(1, 7):
+            for rule in ['floor', 'nearest', 'ceiling']:
+                values = orbit(seed, 'B', power, rule, 128)
+                increments = [right - left for left, right in zip(values, values[1:])]
+                assert all(0 <= later <= earlier for earlier, later in zip(increments, increments[2:]))
+                if power >= 2 and rule == 'floor':
+                    assert increments[-2:] == [0, 0]
+                if rule == 'ceiling':
+                    assert (sum(increments[-2:]) > 0) == (len(set(seed)) > 1)
+                if power == 1:
+                    assert increments == [increments[index % 2] for index in range(len(increments))]
+                critical_cases += 1
+    assert orbit([1, 1, 2], 'B', 2, 'nearest', 512) == [1 + index // 2 for index in range(512)]
+    assert orbit([0, 0, 1], 'B', 2, 'nearest', 128)[-10:] == [1] * 10
+
+    relatives = {}
+    for name, rule, seed, expected in [
+        ('A114833', 'ceiling', [0, 1], [0, 1, 2, 4, 8, 15, 28, 51, 93, 168, 304, 550, 995, 1799, 3253]),
+        ('A114834', 'floor', [1, 2], [1, 2, 3, 5, 9, 16, 28, 50, 90, 162, 293, 529, 956, 1728, 3124]),
+    ]:
+        values = list(seed)
+        while len(values) < 512:
+            radicand_twice = values[-1] ** 2 + values[-2] ** 2
+            result = root_newton(radicand_twice // 2, 2)
+            assert 2 * result ** 2 <= radicand_twice < 2 * (result + 1) ** 2
+            if rule == 'ceiling' and 2 * result ** 2 != radicand_twice:
+                result += 1
+            values.append(values[-1] + result)
+        assert values[:len(expected)] == expected
+        relatives[name] = {'prefix': expected, 'terms': 512, 'decimal_sequence_sha256': hashlib.sha256(','.join(map(str, values)).encode()).hexdigest()}
+
+    result = {
+        'status': 'pass',
+        'integer_root_comparisons': root_cases,
+        'integer_root_powers': [1, 8],
+        'projection_identity_cases': projection_cases,
+        'projection_memory_ranges': {'A': [2, 64], 'B': [4, 64]},
+        'escape_classification_cases': classification_cases,
+        'escape_classification_domain': {'A_memory': [2, 6], 'B_memory': [4, 6], 'power': [1, 6], 'seed_entries': [0, 4], 'seeds': 'all nondecreasing tuples', 'rounding': ['floor', 'nearest', 'ceiling']},
+        'escape_classification_outcomes': outcomes,
+        'oeis_prefixes': source_checks,
+        'rms_prefixes': relatives,
+        'critical_memory_three_cases': critical_cases,
+        'critical_memory_three_domain': {'seed_entries': [0, 5], 'seeds': 'all nondecreasing triples', 'power': [1, 6], 'rounding': ['floor', 'nearest', 'ceiling'], 'terms': 128},
+        'square_root_rate_intervals': {name: rate_interval(memory, family, 2) for name, memory, family in [('A063827', 2, 'A'), ('A400644', 3, 'A'), ('A400645', 4, 'B')]},
+        'low_memory_example': 'The signed memory-three power-one orbit from (1,2,3) equals n+1 through index 82.',
+        'scope': 'Exact finite arithmetic checks; infinite asymptotic statements are established by the written proofs in the note.',
+    }
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=Path)
+    arguments = parser.parse_args()
+    text = json.dumps(result, indent=2, ensure_ascii=False) + '\n'
+    if arguments.output:
+        arguments.output.write_text(text)
+    print(text, end='')
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

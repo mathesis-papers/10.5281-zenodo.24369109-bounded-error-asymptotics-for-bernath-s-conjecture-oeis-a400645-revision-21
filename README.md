@@ -1,42 +1,29 @@
-# Bernáth's rounded recurrences: exponential rates for power norms
+# Rounding preserves the exponential rate of divergent power-norm recurrences
 
 **Authors:** Haobo Ma, Wenlin Zhang
 
-For integer powers k ≥ 1, every divergent rounded orbit from nondecreasing nonnegative integer data in the positive power-norm family (memory m ≥ 2) or the oldest-term-subtracted family (memory m ≥ 4) has x_n = C R^(n/k) + O(1), C > 0. We prove escape criteria, treat signed memory three, and give the exact square-root classification and companion results.
+For every positive integer power k, we prove that floor, ceiling and nearest-integer rounding preserve the exponential rate of every divergent orbit of two families of power-norm recurrences, starting from nondecreasing nonnegative integer data. The positive family has memory m ≥ 2, and the family with its oldest summand subtracted has memory m ≥ 4. In either case x_n = C R^(n/k) + O(1) with C > 0, where R is the dominant root of the corresponding linear recurrence for the powers. We give a complete height criterion for bounded positive-family orbits and a finite decision procedure for bounded signed-family orbits. The proof isolates a sublinear error after taking powers and proves positivity of the dominant coefficient by an infinite-product estimate. Small memories explain why the restrictions cannot be omitted.
 
 - PDF: [frozen public file](paper.pdf)
-- DOI: [https://doi.org/10.5281/zenodo.24973639](https://doi.org/10.5281/zenodo.24973639)
-- Concept DOI: [https://doi.org/10.5281/zenodo.24369109](https://doi.org/10.5281/zenodo.24369109)
 - License: CC-BY-4.0
-- Version: 7
-- Mathesis record: [bernath-a400645-consecutive-ratio](https://mathesis-omega-research.apps.chrono-ai.fun/papers/bernath-a400645-consecutive-ratio?version=7)
+- Version: 8
+- Mathesis record: [bernath-a400645-consecutive-ratio](https://mathesis-omega-research.apps.chrono-ai.fun/papers/bernath-a400645-consecutive-ratio?version=8)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Bernáth's rounded recurrences: exponential rates for power norms. Mathesis, version 7. https://doi.org/10.5281/zenodo.24973639
+Haobo Ma, Wenlin Zhang (2026). Rounding preserves the exponential rate of divergent power-norm recurrences. Mathesis, version 8. https://mathesis-omega-research.apps.chrono-ai.fun/papers/bernath-a400645-consecutive-ratio?version=8
 
 ## Statement progress
 
 | Statement | Formalization status | Source | Verification basis |
 |---|---|---|---|
 | Theorem (s1) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
-| Corollary (s10) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
-| Corollary (s11) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
-| Corollary (s12) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
-| Theorem (s13) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
-| Corollary (s14) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
-| Corollary (s15) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
-| Corollary (s16) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
-| Corollary (s17) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
-| Corollary (s18) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
 | Lemma (s2) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
 | Lemma (s3) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
 | Lemma (s4) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
 | Proposition (s5) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
 | Proposition (s6) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
 | Proposition (s7) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
-| Theorem (s8) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
-| Lemma (s9) | preparing | [Lean source](https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean) | No public receipt |
 
 ## Prove a result from this paper
 

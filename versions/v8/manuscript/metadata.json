@@ -1,0 +1,24 @@
+{
+  "id": "bernath-a400645-consecutive-ratio",
+  "revision": 8,
+  "problem_ids": [
+    "bernath-a400645",
+    "oeis-a400644-rounded-three-term-norm"
+  ],
+  "topic": "Rounding variants of Bernáth's OEIS A400645 and A400644 recurrences",
+  "title": "Rounding preserves the exponential rate of divergent power-norm recurrences",
+  "creators": [
+    {
+      "name": "Haobo Ma",
+      "affiliation": "ChronoAI Pte Ltd, Singapore"
+    },
+    {
+      "name": "Wenlin Zhang",
+      "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore"
+    }
+  ],
+  "abstract": "For every positive integer power k, we prove that floor, ceiling and nearest-integer rounding preserve the exponential rate of every divergent orbit of two families of power-norm recurrences, starting from nondecreasing nonnegative integer data. The positive family has memory m ≥ 2, and the family with its oldest summand subtracted has memory m ≥ 4. In either case x_n = C R^(n/k) + O(1) with C > 0, where R is the dominant root of the corresponding linear recurrence for the powers. We give a complete height criterion for bounded positive-family orbits and a finite decision procedure for bounded signed-family orbits. The proof isolates a sublinear error after taking powers and proves positivity of the dominant coefficient by an infinite-product estimate. Small memories explain why the restrictions cannot be omitted.",
+  "summary": "Theorem 1 gives the exponential asymptotic with bounded absolute error. Proposition 5 decides escape, Proposition 6 treats signed memory three, and Proposition 7 gives the common ratio limit for A114833 and A114834. The proofs are written. The accompanying program checks finite examples and integer arithmetic. The linked Lean result covers the original A400645 nearest-integer ratio and its algebraic characterization.",
+  "license": "cc-by-4.0",
+  "evidence_url": "https://github.com/the-omega-institute/trureturing/blob/6974dba01daa1a25cc74b87a86c191e95fe2c681/D5/S1/Recurrence/OEISA400645.lean"
+}

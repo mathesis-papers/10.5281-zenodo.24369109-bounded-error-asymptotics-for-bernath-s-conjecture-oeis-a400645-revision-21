@@ -1,0 +1,626 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Rounding preserves the exponential rate of divergent power-norm recurrences},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Nonlinear recurrence asymptotics; CC BY 4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Rounding preserves the exponential rate of divergent power-norm recurrences}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{8 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive integer power $k$, we prove that floor, ceiling and
+nearest-integer rounding preserve the exponential rate of every divergent
+orbit of two families of power-norm recurrences, starting from
+nondecreasing nonnegative integer data. The positive family has memory
+$m\ge2$, and the family with its oldest summand subtracted has memory
+$m\ge4$. In either case $x_n=C R^{n/k}+O(1)$ with $C>0$, where $R$ is
+the dominant root of the corresponding linear recurrence for the powers.
+We give a complete height criterion for bounded positive-family orbits
+and a finite decision procedure for bounded signed-family orbits.
+The proof isolates a sublinear error after taking powers and proves
+positivity of the dominant coefficient by an infinite-product estimate.
+Small memories explain why the restrictions cannot be omitted.
+\end{abstract}
+
+\section{Two families and the role of growth}
+Does bounded rounding preserve the limiting ratio of a power-norm
+recurrence? For the two families below the answer is yes on every
+divergent nondecreasing integer orbit, and the absolute error from a
+positive exponential is bounded. Bounded nondecreasing integer orbits
+eventually become constant, so growth must be part of the statement.
+The ratio limit describes the long-term multiplicative growth. The stronger
+statement $x_n=C\Lambda^n+O(1)$ says that the terms stay within a fixed
+distance of one exponential curve: $\Lambda$ is determined by the family,
+memory and power, whereas $C>0$ depends on the particular orbit.
+
+We index all sequences from $x_0$. The memory $m$ is the number of
+previous terms used to produce the next one. Fix a positive integer $k$.
+For nonnegative data write
+\begin{align}
+ F_{A,k}(u_0,\ldots,u_{m-1})
+   &=\left(\sum_{i=0}^{m-1}u_i^k\right)^{1/k},\label{eq:A}\\
+ F_{B,k}(u_0,\ldots,u_{m-1})
+   &=\left(\sum_{i=1}^{m-1}u_i^k-u_0^k\right)^{1/k}.
+   \label{eq:B}
+\end{align}
+All $k$th roots in the recurrence rules are nonnegative real roots;
+the signed rule is defined when its radicand is nonnegative. We consider
+$x_{n+m}=F_{*,k}(x_n,\ldots,x_{n+m-1})$ and its rounded version
+\begin{equation}\label{eq:rounded}
+ x_{n+m}=Q\bigl(F_{*,k}(x_n,\ldots,x_{n+m-1})\bigr),
+ \qquad Q\in\{\lfloor\cdot\rfloor,\operatorname{nint},\lceil\cdot\rceil\}.
+\end{equation}
+Here $\operatorname{nint}$ means rounding to the nearest integer.
+Nearest-integer ties do not occur for integer data: a half-integer
+$z=N+1/2$ with integer $z^k$ would give the impossible equality
+$(2N+1)^k=2^kz^k$ between an odd and an even integer.
+\paragraph{Two updates with small seeds.}
+For family $A$ with memory $m=2$, power $k=2$ and seeds
+$(x_0,x_1)=(1,2)$, the first unrounded update is
+$x_2=\sqrt{1^2+2^2}=\sqrt5$. Floor, nearest-integer and ceiling
+rounding give $2$, $2$ and $3$, respectively.
+For family $B$ with memory $m=4$, power $k=2$ and seeds
+$(x_0,x_1,x_2,x_3)=(0,1,1,1)$, the next term is
+$x_4=Q(\sqrt{1^2+1^2+1^2-0^2})=Q(\sqrt3)$:
+floor gives $1$, while nearest-integer and ceiling rounding give $2$.
+The oldest entry is $x_0$, so it is its square that is subtracted.
+Each update drops the oldest entry and appends the new term.
+
+The polynomials relevant to these families are
+\begin{equation}\label{eq:polynomials}
+ p_{A,m}(t)=t^m-\sum_{i=0}^{m-1}t^i,\qquad
+ p_{B,m}(t)=t^m-\sum_{i=1}^{m-1}t^i+1.
+\end{equation}
+Taking $k$th powers turns each unrounded rule into a linear
+recurrence. If its powers grow with ratio $R$, the original terms grow
+with ratio $\Lambda=R^{1/k}$. We call $R$ the dominant root when its
+modulus is larger than that of every other characteristic root. Rounding adds an error to that linear recurrence; it does not
+identify the rounded powers with an exact linear-recurrence sequence.
+
+The square-root examples A063827, A400644 and A400645
+\cite{two,three,four} motivate the question. Round-off stability of
+iterations is classical \cite{ostrowski,birken}. A contraction argument
+in ratio coordinates requires an invariant contraction domain and
+growth. Here a scalar linear projection supplies a global argument
+without a basin-entry assumption. Akiyama, Evertse and Peth\H{o}
+\cite[definition (2), Theorem 1.1 and Lemma 2.2]{nearlylinear}
+study bounded residuals in nearly linear recurrences. For the powers
+in \eqref{eq:rounded}, the residual instead has order
+$x_n^{k-1}$. Taking a $k$th root of a positive scalar projection
+restores a bounded first-order residual, so their theorem also gives
+the coefficient-positivity step; we make this reduction explicit after
+Lemma~\ref{lem:scalar} and give a direct infinite-product proof.
+The signed polynomials also belong to
+the family studied by Sirvent \cite{sirvent}; we prove the root property
+needed here directly.
+Rold\'an's floor square-root example \cite{roldan} gives an earlier
+instance of the ratio question; the escape criterion below also applies
+to its initial data.
+
+\begin{theorem}\label{thm:main}
+Use family $A$ with $m\ge2$, or family $B$ with $m\ge4$, and let $R$
+be the unique root greater than one of the corresponding polynomial
+in \eqref{eq:polynomials}. In both cases $1<R<2$.
+\begin{enumerate}
+\item From nonzero real data
+$0\le x_0\le\cdots\le x_{m-1}$, the unrounded recurrence exists,
+remains nondecreasing and satisfies
+\[
+ x_n=C R^{n/k}+O(1),\qquad C>0.
+\]
+\item From nondecreasing nonnegative integer data, every recurrence
+\eqref{eq:rounded} exists and remains nondecreasing. Every bounded
+orbit is eventually constant. Every unbounded orbit satisfies
+\begin{equation}\label{eq:asymptotic}
+ x_n=C\Lambda^n+O(1),\qquad
+ \frac{x_{n+1}}{x_n}=\Lambda+O(\Lambda^{-n}),\qquad
+ \Lambda=R^{1/k},\quad C>0.
+\end{equation}
+\end{enumerate}
+The ratio statements apply once the denominator is positive.
+The coefficient $C$ and the constants implicit in $O(\cdot)$ may
+depend on the family, memory, exponent, rounding rule and initial data.
+\end{theorem}
+
+\paragraph{Proof roadmap.}
+Taking $k$th powers gives a linear recurrence with an added rounding
+error. Section~2 identifies its dominant root $R$.
+In Section~3 we form a weighted sum of one power window, called a
+projection, whose next value is $R$ times its current value plus that
+error. On a nondecreasing window this projection is positive and
+comparable to the largest power, even in the signed family.
+For $k\ge2$, the error has order $x_n^{k-1}$, smaller than the powers
+themselves. Once the orbit diverges, the relative errors are summable,
+so an infinite product shows that the expanding coefficient is strictly
+positive. This is the key difficulty: a zero coefficient would leave
+the exponential rate unproved. Resolving the forced linear recurrence
+then gives an exponential asymptotic for the powers, and a
+difference-of-powers factorization gives bounded error after taking
+$k$th roots. For $k=1$, rounding changes nothing on integer data and
+the argument is linear from the start. Section~4 decides which integer
+orbits diverge; Section~5 applies the results to the examples.
+
+\section{The roots of the power recurrence}
+\begin{lemma}\label{lem:roots}
+The polynomial $p_{A,m}$, $m\ge2$, has a simple root $R\in(1,2)$,
+and all its other roots have modulus less than one.
+The polynomial $p_{B,m}$, $m\ge4$, has simple positive roots $R$ and
+$R^{-1}$, with $1<R<2$, and $m-2$ distinct roots on the unit circle.
+All roots of both polynomials are simple.
+\end{lemma}
+\begin{proof}
+For $p_{A,m}$, its values at $1$ and $2$ are $1-m$ and $1$.
+Descartes' rule of signs gives exactly one positive root, counted with
+multiplicity, hence it is simple. Also
+\[
+ (t-1)p_{A,m}(t)=t^{m+1}-2t^m+1.
+\]
+For $s>1$ sufficiently close to $1$,
+$2s^m>s^{m+1}+1$: the two sides agree at $1$, and their difference
+has derivative $m-1>0$ there. Rouch\'e's theorem on $|t|=s$ therefore
+gives exactly $m$ zeros of the displayed degree-$(m+1)$ polynomial
+inside that circle. Taking $s\downarrow1$, with $s<R$, places every
+root other than $R$ in the closed unit disk. On $|t|=1$ the equation
+$t^m(2-t)=1$ implies $|2-t|=1$, hence $t=1$, and
+$p_{A,m}(1)\ne0$. Thus all the other roots are strictly inside.
+A repeated root of $p_{A,m}$ would also be a root of the derivative
+of $(t-1)p_{A,m}$, so it would be $0$ or $2m/(m+1)$.
+The first is not a root and the second would be a repeated positive
+root, already excluded.
+
+For $p=p_{B,m}$, the values at $0,1,2$ are $1,3-m,3$.
+There are two sign changes, so precisely two positive roots counted
+with multiplicity. Reciprocity, $t^mp(1/t)=p(t)$, makes them $R$
+and $R^{-1}$; both are simple. To count the remaining roots, set
+\[
+ H(\theta)=e^{-im\theta/2}p(e^{i\theta}).
+\]
+Reciprocity makes $H$ real and continuous. At
+$\theta_j=2\pi j/m$, $1\le j\le\lfloor m/2\rfloor$, summing the
+nontrivial $m$th roots of unity gives
+$H(\theta_j)=3(-1)^j$. The intermediate value theorem provides one
+zero in each open interval $(\theta_j,\theta_{j+1})$.
+If $m=2d$, these give $d-1$ conjugate pairs, or $m-2$ roots.
+If $m=2d+1$, they give $d-1$ pairs, and $p(-1)=0$ supplies the
+remaining unit-circle root. Together with $R,R^{-1}$, these are
+$m$ distinct roots, which exhaust the degree.
+\end{proof}
+
+\section{A projection that survives rounding}
+Write the power recurrence as
+\begin{equation}\label{eq:forced}
+ y_{n+m}=\sum_{i=0}^{m-1}a_i y_{n+i}+e_n,\qquad y_n=x_n^k,
+\end{equation}
+where all $a_i=1$ in family $A$, and $a_0=-1$, $a_i=1$ for
+$i\ge1$ in family $B$. Define weights by
+\begin{equation}\label{eq:weights}
+ w_0=\frac{a_0}{R},\qquad
+ w_i=\frac{w_{i-1}+a_i}{R}\ (1\le i<m),\qquad
+ P_n=\sum_{i=0}^{m-1}w_i y_{n+i}.
+\end{equation}
+The characteristic equation gives $w_{m-1}=1$, and substitution gives
+\begin{equation}\label{eq:projection}
+ P_{n+1}=RP_n+e_n.
+\end{equation}
+In family $A$ all the weights are positive. In family $B$,
+$w_0=-1/R$, whereas $w_i>0$ for $i\ge1$.
+For every nonnegative nondecreasing window there are constants
+$c_0,c_1>0$, depending only on the family and $m$, such that
+\begin{equation}\label{eq:comparison}
+ c_0 y_{n+m-1}\le P_n\le c_1y_{n+m-1}.
+\end{equation}
+Indeed $c_0=1$ works for $A$, and $c_0=1-1/R$ works for $B$,
+since $y_n\le y_{n+m-1}$; take $c_1=\sum_i|w_i|$.
+In the signed family the sole negative contribution is $-y_n/R$.
+The last contribution is $y_{n+m-1}$, so these two alone leave at
+least $(1-1/R)y_{n+m-1}>0$ whenever the window is nonzero;
+all intervening contributions are nonnegative.
+
+\begin{lemma}\label{lem:scalar}
+Let $R>1$, $k\ge2$, and $P_n>0$ tend to infinity. If
+\[
+ P_{n+1}=RP_n+e_n,\qquad |e_n|\le D P_n^{1-1/k}
+\]
+eventually, then $P_n/R^n\to U$ for some $U>0$, and
+$e_n=O(R^{(1-1/k)n})$.
+\end{lemma}
+\begin{proof}
+Choose $1<\rho<R$. Since $|e_n|/P_n\to0$, eventually
+$P_{n+1}\ge\rho P_n$, so $P_n\ge c\rho^n$ after adjusting $c>0$.
+Consequently
+\[
+ \delta_n=\frac{e_n}{RP_n},\qquad
+ \sum_n|\delta_n|<\infty.
+\]
+All factors $1+\delta_n=P_{n+1}/(RP_n)$ are positive.
+For large $n$, $|\delta_n|\le1/2$, and
+$|\log(1+\delta_n)|\le2|\delta_n|$. Thus their infinite product
+converges to a finite strictly positive number. For any sufficiently
+large $N$ and every $n>N$, the finite product is
+\[
+ \frac{P_n}{R^n}
+ =\frac{P_N}{R^N}\prod_{j=N}^{n-1}(1+\delta_j).
+\]
+Its limit gives $P_n/R^n\to U>0$. This also gives $P_n=O(R^n)$,
+and substitution into the error bound proves the last assertion.
+\end{proof}
+
+\paragraph{Relation to bounded-residual theory.}
+The hypotheses of Lemma~\ref{lem:scalar} also fit the bounded-residual
+theory after taking roots. Set $Z_n=P_n^{1/k}$ and $\lambda=R^{1/k}$.
+Factoring a difference of powers gives
+\[
+ |Z_{n+1}-\lambda Z_n|
+ \le\frac{|e_n|}{(\lambda Z_n)^{k-1}}
+ \le D\lambda^{1-k}.
+\]
+Since $Z_n$ is unbounded, its minimal nearly-linear characteristic
+polynomial is $t-\lambda$. Thus \cite[Theorem 1.1(i)]{nearlylinear}
+gives $Z_n=c\lambda^n+O(1)$ with $c\ne0$; positivity forces $c>0$.
+This supplies another proof of the scalar lemma. The projection,
+its comparison with the power window, and the escape criteria remain
+the family-specific ingredients.
+
+\begin{lemma}\label{lem:linear}
+Suppose the polynomial in \eqref{eq:forced} has distinct roots,
+one root $R>1$, and every other root of modulus at most one.
+If $e_n=O(q^n)$ for $1<q<R$, then
+\[
+ y_n=L R^n+O(q^n)
+\]
+for a real $L$. If $e_n=0$, the error is $O(1)$ instead.
+\end{lemma}
+\begin{proof}
+The companion matrix is diagonalizable, because its roots are distinct.
+Each eigenvector coordinate satisfies
+$v_{n+1}=\zeta v_n+b e_n$, and hence
+\[
+ v_n=\zeta^n v_0+b\sum_{j=0}^{n-1}\zeta^{n-1-j}e_j.
+\]
+For $|\zeta|\le1$ this is $O(q^n)$. For $\zeta=R$ the normalized
+series converges absolutely, and its remaining tail, multiplied by
+$R^n$, is $O(q^n)$. Transforming back proves the result.
+With zero forcing the nondominant coordinates are bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For a nondecreasing nonnegative window, the radicand in family $A$
+is at least $x_{n+m-1}^k$. In family $B$, its difference from that
+quantity is
+\[
+ \sum_{i=1}^{m-2}x_{n+i}^k-x_n^k\ge(m-3)x_n^k\ge0.
+\]
+The unrounded sequence therefore exists and is nondecreasing.
+For integer windows all three rounding rules preserve the integer
+lower bound $x_{n+m-1}$, so the same conclusions hold.
+A bounded nondecreasing integer sequence is eventually constant.
+
+For an unrounded nonzero window, \eqref{eq:projection} gives
+$P_n=R^nP_0$ with $P_0>0$. Lemmas~\ref{lem:roots} and
+\ref{lem:linear} give $y_n=L R^n+O(1)$. To identify its coefficient,
+\eqref{eq:weights} yields
+\begin{equation}\label{eq:derivative}
+ \sum_{i=0}^{m-1}w_iR^i
+ =\sum_{j=0}^{m-1}(m-j)a_jR^{j-1}=p'(R)>0.
+\end{equation}
+The last inequality follows by applying \eqref{eq:comparison} to
+the increasing window $(1,R,\ldots,R^{m-1})$.
+The factor $p'(R)$ converts the exponential coefficient of the
+powers to that of the projection: a window $y_n=LR^n$ has
+$P_n=LR^n\sum_iw_iR^i=Lp'(R)R^n$.
+Thus $L=P_0/p'(R)>0$.
+
+Now take an unbounded rounded integer orbit and $k\ge2$.
+Put $z=F_{*,k}(x_n,\ldots,x_{n+m-1})$ and $X=x_{n+m-1}$.
+Eventually $X\ge1$, and
+$X\le z\le m^{1/k}X$, while $|Q(z)-z|\le1$.
+The mean value theorem and \eqref{eq:comparison} give
+\begin{equation}\label{eq:residual}
+ |e_n|=|Q(z)^k-z^k|
+ \le k(z+1)^{k-1}
+ \le D P_n^{1-1/k}.
+\end{equation}
+Because $X\to\infty$, also $P_n\to\infty$.
+Lemma~\ref{lem:scalar} gives $P_n/R^n\to U>0$ and
+$e_n=O(R^{(1-1/k)n})$. Lemma~\ref{lem:linear}, with
+$q=R^{1-1/k}\in(1,R)$, now gives
+\[
+ y_n=L R^n+O(R^{(1-1/k)n}),\qquad L=U/p'(R)>0.
+\]
+For $k=1$ the radicand is already an integer, so all three rules have
+$e_n=0$, and the unrounded argument applies.
+
+Finally, for $k\ge2$ put $b_n=L^{1/k}R^{n/k}>0$ and write
+\[
+ x_n^k-b_n^k=(x_n-b_n)
+ \bigl(x_n^{k-1}+x_n^{k-2}b_n+\cdots+b_n^{k-1}\bigr).
+\]
+Every summand in parentheses is nonnegative, and the last is
+$b_n^{k-1}$. Consequently
+\[
+ |x_n-b_n|\le
+ \frac{|x_n^k-b_n^k|}{b_n^{k-1}}=O(1).
+\]
+For the unrounded sequence its smaller power error also gives this
+bound. The assertion for $k=1$ was established directly.
+Dividing consecutive terms of $x_n=C\Lambda^n+O(1)$ gives
+the ratio estimate in \eqref{eq:asymptotic}.
+\end{proof}
+
+\section{Which integer orbits escape?}
+Theorem~\ref{thm:main} gives the asymptotic once an integer orbit
+escapes every bound. We now decide whether it does. The positive family
+$A$ has a criterion depending only on the largest initial entry; for the
+signed family $B$, the full initial tuple matters. Put $d=m$ for family $A$, and $d=m-2$ for family $B$;
+in both cases $d\ge2$. A constant integer orbit of height $K$
+requires $Q(d^{1/k}K)=K$. Define its largest possible height by
+\begin{equation}\label{eq:T}
+ T_Q(d,k)=\max\{K\in\mathbb Z_{\ge0}:Q(d^{1/k}K)=K\}.
+\end{equation}
+For floor and nearest rounding the permitted heights are exactly
+$0,1,\ldots,T_Q$. They can be computed using integer inequalities:
+\begin{align*}
+ Q=\lfloor\cdot\rfloor:&\quad dK^k<(K+1)^k,\\
+ Q=\operatorname{nint}:&\quad 2^k dK^k<(2K+1)^k.
+\end{align*}
+For ceiling, $T_Q=0$. Equality at a nearest-rounding threshold is
+impossible: it would equate the odd integer $(2K+1)^k$ to
+$2^kdK^k$. These criteria also prove that the set of heights is a
+finite initial interval, since they respectively express
+$(d^{1/k}-1)K<1$ and $(d^{1/k}-1)K<1/2$.
+
+\begin{proposition}\label{prop:escape}
+Let $K=x_{m-1}$ be the largest initial entry.
+\begin{enumerate}
+\item In family $A$, the orbit is bounded if and only if
+$K\le T_Q(m,k)$. In that case its eventual value is $K$.
+\item In family $B$, any term exceeding $T=T_Q(m-2,k)$ certifies
+divergence. If $K\le T$, compute at most $m(T-K+1)$ new terms.
+Within that bound the orbit either exceeds $T$ or reaches a
+permanent constant tuple. This decides every initial tuple.
+\end{enumerate}
+In particular, $dK^k\ge(K+1)^k$ is a sufficient escape condition
+for either family under all three rounding rules.
+\end{proposition}
+\begin{proof}
+For $A$, if $K\le T_Q$, a window bounded above by $K$ has next
+term at most $Q(m^{1/k}K)=K$. The last term never decreases, so
+all new terms are $K$. If $K>T_Q$, a bounded orbit would have
+an eventual constant $M\ge K$, which is impossible.
+
+For $B$, the same impossibility proves the escape certificate.
+Suppose the current largest term is $J\le T$ and consider the next
+$m$ terms. If one exceeds $J$, the largest term increases by at
+least one. Otherwise all $m$ new terms equal $J$.
+Just before the last of these is appended the window has the form
+$(h,J,\ldots,J)$, with $h\le J$. Its radicand is at least
+$(m-2)J^k$, so producing $J$ implies
+$Q((m-2)^{1/k}J)\le J$. The reverse inequality always holds.
+The now constant window therefore remains constant.
+There can be at most $T-K+1$ successive blocks which increase
+the maximum before it exceeds $T$, proving the bound.
+Finally, the displayed sufficient condition excludes every
+constant height $M\ge K$, even under floor rounding.
+\end{proof}
+
+For example, when $m=4,k=2$ in family $B$ with floor rounding,
+$T_Q=2$. The tuple $(2,2,2,2)$ stays constant, whereas
+$(0,2,2,2)$ immediately gives $\lfloor\sqrt{12}\rfloor=3$ and
+escapes. Thus a height-only classification, valid for $A$, would
+be false for $B$. This is why its finite decision procedure keeps
+the whole tuple.
+
+\section{OEIS examples and small memories}
+\subsection*{Nearest-integer square-root examples}
+All seeds in the following table start at $x_0$; the rounding rule
+is nearest integer and the power is $k=2$. Each row is directly covered
+by Theorem~\ref{thm:main} once divergence is checked below.
+\begin{center}
+\begin{tabular}{lllll}
+\toprule
+Entry & Family & Seed & Rounding & Limiting ratio\\
+\midrule
+A063827 & $A$, $m=2$ & $(1,2)$ & nearest & $\sqrt\phi$\\
+A400644 & $A$, $m=3$ & $(0,0,1)$ & nearest & $\sqrt\tau$\\
+A400645 & $B$, $m=4$ & $(0,0,0,1)$ & nearest & $\sqrt r$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\phi=(1+\sqrt5)/2$, $\tau^3-\tau^2-\tau-1=0$ with
+$\tau>1$, and
+\[
+ r=\frac{1+\sqrt{13}+\sqrt{2\sqrt{13}-2}}4.
+\]
+The displayed nearest-integer seeds diverge: in family $A$ their
+last entries exceed $T_{\operatorname{nint}}(2,2)=1$ and
+$T_{\operatorname{nint}}(3,2)=0$, respectively.
+
+In the signed example exact integer steps reach
+\[
+ (x_3,x_4,x_5,x_6)=(1,1,1,2),
+\]
+so $x_6=2>T_{\operatorname{nint}}(2,2)=1$.
+The limits are $1.2720196495\ldots$ for A063827,
+$1.3562030656\ldots$ for A400644, and
+$1.3122819079\ldots$ for A400645.
+Floor rounding makes these particular seeds eventually constant
+at $2,1,1$ respectively; ceiling makes them all diverge.
+The signed polynomial for $r$ also governs A116732, and its value
+is recorded in A289917 \cite{linear,constant}.
+For Rold\'an's floor example with initial pair $(10,30)$,
+$30>T_{\lfloor\cdot\rfloor}(2,2)=2$, so Theorem~\ref{thm:main}
+gives $x_n=C\phi^{n/2}+O(1)$ and proves the ratio limit
+$\sqrt\phi$ conjectured in \cite{roldan}.
+
+\subsection*{Exceptional small memories}
+The memory restrictions in Theorem~\ref{thm:main} reflect algebra,
+not an indexing convention. In family $A$, $m=1$ gives a constant
+sequence, with ratio one for positive data. In family $B$,
+\[
+ p_{B,3}(t)=t^3-t^2-t+1=(t-1)^2(t+1).
+\]
+For example, the unrounded sequence $x_n=(n+1)^{1/k}$ satisfies
+the signed three-term rule and has ratio tending to one.
+For $k=1$ it is an integer example unchanged by any rounding rule.
+There is no root greater than one. In fact the rounded critical case
+has a different growth law, which can be described completely enough
+to distinguish the three rounding choices.
+
+\begin{proposition}\label{prop:critical}
+For family $B$ with $m=3$, nondecreasing nonnegative integer data
+and any integer $k\ge1$, the two parity subsequences of increments
+$x_{n+1}-x_n$ eventually become constant. Every divergent orbit has
+\[
+ x_n=\frac D2 n+O(1),\qquad
+ \frac{x_{n+1}}{x_n}=1+O(n^{-1}),\qquad D\in\mathbb Z_{>0}.
+\]
+For floor rounding and $k\ge2$, every orbit becomes constant.
+For ceiling, precisely the nonconstant seeds diverge. For $k=1$,
+increments alternate from the start under every rounding rule.
+For nearest rounding with $k=2$, both constant and divergent examples occur.
+\end{proposition}
+\begin{proof}
+For $0\le a\le b\le c$, let
+$t=(c^k+b^k-a^k)^{1/k}$ and $h=b-a$.
+The function $(u+h)^k-u^k$ is nondecreasing in $u\ge0$, giving
+$c\le t\le c+h$. All three rounding rules preserve these integer
+endpoints. Hence, with $d_n=x_{n+1}-x_n$,
+$0\le d_{n+2}\le d_n$. Both parity subsequences of nonnegative
+integer increments stabilize, so eventually $x_{n+2}=x_n+D$.
+If the orbit diverges then $D>0$, and the displayed estimates follow.
+For $k\ge2$ and $h>0$, strict convexity gives $t<c+h$;
+floor therefore decreases each positive parity increment by at least
+one. Both eventually vanish. Under ceiling, $t>c$ exactly when
+$b>a$, so a positive parity increment stays positive.
+When $k=1$, $t=c+h$ and $d_{n+2}=d_n$ exactly.
+
+For nearest rounding with $k=2$, the seed $(0,0,1)$ freezes at $1$,
+whereas $(1,1,2)$ gives $x_n=1+\lfloor n/2\rfloor$.
+Indeed the window $(a,a,a+1)$ produces $a+1$, and
+$(a,a+1,a+1)$ has next radicand $a^2+4a+2$.
+For $a\ge1$, this lies strictly between
+$(a+3/2)^2$ and $(a+2)^2$, so its nearest square root is $a+2$.
+\end{proof}
+
+With $m=2$ and positive seeds
+$(1,1)$, the unrounded squared sequence next gives $0$ and then
+$-1$, so it does not even remain real. With $m=1$ its first signed
+radicand is negative. Also, positivity alone without an ordering
+condition is insufficient in family $B$: the positive square-root
+seed $(10,1,1,1)$ has first radicand $-97$.
+
+\subsection*{A relative with a different limiting constant}
+A114833 and A114834 \cite{rmsceil,rmsfloor} instead use
+\begin{equation}\label{eq:rms}
+ a_{n+1}=a_n+Q\left(\sqrt{\frac{a_n^2+a_{n-1}^2}{2}}\right),
+\end{equation}
+with ceiling and floor respectively. They are not instances of
+\eqref{eq:A} or \eqref{eq:B}: an addition occurs outside the root.
+Both contain the initial pair $(1,2)$, after the initial zero in
+A114833 is omitted.
+Bence Bern\'ath's ratio-map contraction argument gives the following
+limit for these two relatives.
+The fixed-point constant already appears in Steinerberger's
+21 February 2006 exponential lower-bound discussion in A114833,
+FORMULA \cite{rmsceil}.
+
+\begin{proposition}\label{prop:rms}
+For either of these two sequences, $a_{n+1}/a_n$ tends to the
+unique $s\in(1,2)$ satisfying
+\[
+ s=1+\sqrt{(1+s^{-2})/2},\qquad
+ 2s^4-4s^3+s^2-1=0.
+\]
+\end{proposition}
+\begin{proof}
+For integer data $1\le a_{n-1}\le a_n$, both rounding rules give
+$a_n\le a_{n+1}\le2a_n$. Starting with $(1,2)$, their increment
+is at least $\lfloor a_n/\sqrt2\rfloor\ge1$, so $a_n\to\infty$.
+The ratios lie in $[1,2]$, and satisfy
+\[
+ r_{n+1}=g(r_n)+\eta_n,\qquad
+ g(t)=1+\sqrt{(1+t^{-2})/2},\qquad |\eta_n|\le1/a_n\to0.
+\]
+The map $g$ takes $[1,2]$ into itself and
+\[
+ |g'(t)|=\frac{1}{\sqrt2\,t^2\sqrt{t^2+1}}\le\frac12.
+\]
+It has a unique fixed point $s$ in that interval, lying strictly
+between its endpoints. For $d_n=|r_n-s|$,
+$d_{n+1}\le d_n/2+|\eta_n|$; splitting the resulting geometric
+sum into an initial finite part and a uniformly small tail proves
+$d_n\to0$, an instance of classical perturbed-contraction convergence
+\cite[Section 2.1, Theorem 2]{birken}.
+Squaring the fixed-point equation, with $s>1$, gives
+the stated polynomial without a sign ambiguity.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The asymptotic and escape statements above have written proofs.
+The accompanying integer-arithmetic program checks the rounding
+comparisons, polynomial projection identities, finite escape
+procedure, low-memory examples and displayed OEIS prefixes.
+Those finite checks are separate from the infinite asymptotic
+statements. Parity distributions and geometric interpretations
+are different questions from the growth problem treated here.
+
+\paragraph{Acknowledgement.}
+We thank Bence Bern\'ath for the rounded recurrence questions and
+for emphasizing the general families and the role of the exponent,
+and for the ratio-map argument for A114833 and A114834.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{ostrowski} A. M. Ostrowski.
+The round-off stability of iterations.
+\emph{Z. Angew. Math. Mech.} 47 (1967), 77--81.
+\url{https://doi.org/10.1002/zamm.19670470202}.
+\bibitem{birken} P. Birken.
+Termination criteria for inexact fixed point schemes.
+arXiv:1309.7766v2 (2014), Section 2.1.
+\url{https://arxiv.org/abs/1309.7766v2}.
+\bibitem{nearlylinear} S. Akiyama, J.-H. Evertse and A. Peth\H{o}.
+On nearly linear recurrence sequences.
+arXiv:1608.00024v1 (2016).
+\url{https://arxiv.org/abs/1608.00024v1}.
+\bibitem{sirvent} V. F. Sirvent.
+Root structure of the Littlewood polynomials
+$x^k-x^{k-1}-\cdots-x^r+x^{r-1}+\cdots+x+1$:
+Cyclotomic factors and Salem property.
+\emph{RAIRO--Theoretical Informatics and Applications} 60 (2026), Article 34.
+\url{https://doi.org/10.1051/ita/2026034}.
+\bibitem{two} H. Bottomley. OEIS A063827, NAME and COMMENTS.
+\url{https://oeis.org/A063827}.
+\bibitem{three} B. Bern\'ath. OEIS A400644, NAME and COMMENTS.
+\url{https://oeis.org/A400644}.
+\bibitem{four} B. Bern\'ath. OEIS A400645, NAME and COMMENTS.
+\url{https://oeis.org/A400645}.
+\bibitem{linear} R. K. Guy. OEIS A116732, NAME and FORMULA.
+\url{https://oeis.org/A116732}.
+\bibitem{constant} C. Kimberling. OEIS A289917, FORMULA.
+\url{https://oeis.org/A289917}.
+\bibitem{rmsceil} J. Vos Post. OEIS A114833, NAME and FORMULA.
+\url{https://oeis.org/A114833}.
+\bibitem{rmsfloor} J. Vos Post. OEIS A114834, NAME, COMMENTS and FORMULA.
+\url{https://oeis.org/A114834}.
+\bibitem{roldan} A. Rold\'an Mart\'inez.
+Hipotenuseando, 13 October 2016, first ratio conjecture.
+\url{https://hojaynumeros.blogspot.com/2016/10/hipotenuseando.html}.
+\end{thebibliography}
+\smallskip
+\noindent\small Licensed under Creative Commons Attribution 4.0
+International (CC BY 4.0).
+\end{document}
