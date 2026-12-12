@@ -5,13 +5,15 @@
 For every positive integer power k, we prove that floor, ceiling and nearest-integer rounding preserve the exponential rate of every divergent orbit of two families of power-norm recurrences, starting from nondecreasing nonnegative integer data. The positive family has memory m ≥ 2, and the family with its oldest summand subtracted has memory m ≥ 4. In either case x_n = C R^(n/k) + O(1) with C > 0, where R is the dominant root of the corresponding linear recurrence for the powers. We give a complete height criterion for bounded positive-family orbits and a finite decision procedure for bounded signed-family orbits. The proof isolates a sublinear error after taking powers and proves positivity of the dominant coefficient by an infinite-product estimate. Small memories explain why the restrictions cannot be omitted.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25127169](https://doi.org/10.5281/zenodo.25127169)
+- Concept DOI: [https://doi.org/10.5281/zenodo.24369109](https://doi.org/10.5281/zenodo.24369109)
 - License: CC-BY-4.0
 - Version: 8
 - Mathesis record: [bernath-a400645-consecutive-ratio](https://mathesis-omega-research.apps.chrono-ai.fun/papers/bernath-a400645-consecutive-ratio?version=8)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Rounding preserves the exponential rate of divergent power-norm recurrences. Mathesis, version 8. https://mathesis-omega-research.apps.chrono-ai.fun/papers/bernath-a400645-consecutive-ratio?version=8
+Haobo Ma, Wenlin Zhang (2026). Rounding preserves the exponential rate of divergent power-norm recurrences. Mathesis, version 8. https://doi.org/10.5281/zenodo.25127169
 
 ## Statement progress
 
